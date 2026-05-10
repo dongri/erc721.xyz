@@ -1,0 +1,382 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HistoryImage from '../../components/HistoryImage.astro';
+---
+
+<BaseLayout
+  title="NFT 简史"
+  description="从 Quantum(2014)到当代蓝筹项目,塑造非同质化代币生态的技术与文化里程碑。"
+  ogPath="/zh/history/"
+  lang="zh-Hans"
+>
+  <h1>NFT 简史</h1>
+  <p class="tagline">
+    从 2014 年 Namecoin 上的艺术实验,到如今数十亿美元规模的标准。
+    每张图都是从对应合约取回的代表性 token —— 不是截图。
+  </p>
+
+  <h2>2014–2017 · 标准之前</h2>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Quantum (2014)</h3>
+      <p>
+        被普遍引用的"第一个 NFT":艺术家 Kevin McCoy 与
+        技术人 Anil Dash 在 New Rhizome 的 "Seven on Seven" 活动上发布的
+        八角像素生成作品,登记在 Namecoin 区块链。当时尚无标准,
+        本质上是一次概念演示。
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Etheria (2015)</h3>
+      <p>
+        Cyrus Adkisson 创建的 457 块虚拟世界,2015 年 10 月部署。
+        被认为是以太坊上最早的 NFT 类项目。地块沉睡多年,
+        直到 2021 年被重新发现并被一扫而空。
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Curio Cards (2017 年 5 月) 与 Rare Pepes</h3>
+      <p>
+        <a href="https://www.curio.cards" target="_blank" rel="noopener">Curio Cards</a> 可以说是
+        以太坊上最早的艺术系列,先于 ERC-721 出现,采用自定义合约。
+        同期在 Bitcoin / Counterparty 上,Rare Pepes 场景同样火热。
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>CryptoPunks (2017 年 6 月)</h3>
+      <p>
+        Larva Labs(Matt Hall、John Watkinson)发行 10,000 个独一无二的 24×24 像素角色,
+        免费认领。这份合约<em>早于</em>ERC-721,使用自有的
+        <code>buyPunk</code> / <code>punkIndexToAddress</code> 接口。
+        为兼容市场后来出现了包装成 ERC-721 的版本。Punks 成为 NFT 的文化锚点。
+      </p>
+      <p class="muted small">
+        原始合约:<code>0xb47e3cd837dDF8e4c57F05d70Ab865de6e193BBB</code>(CryptoPunksMarket)。
+        参见 <a href="https://www.larvalabs.com/cryptopunks" target="_blank" rel="noopener">larvalabs.com/cryptopunks</a>。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/cryptopunks.png"
+      label="CryptoPunk #7804"
+      year="2017"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>CryptoKitties (2017 年 10 月)</h3>
+      <p>
+        Dapper Labs 推出的繁殖游戏,每只猫都是独立的 ERC-721。
+        发布时把以太坊网络挤爆了,从此声名远扬。
+        CryptoKitties 也直接推动了 EIP-721 的最终化 —— Dapper 的 CTO
+        Dieter Shirley 是 EIP 作者之一。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/cryptokitties.png"
+      label="CryptoKitties #1"
+      year="2017"
+    />
+  </div>
+
+  <hr />
+
+  <h2>2018–2020 · 标准化与生成艺术</h2>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>EIP-721 定稿(2018 年 1 月)</h3>
+      <p>
+        标准落地。钱包、索引器、市场都收敛到同一套接口。
+        OpenSea(2017 年 12 月成立)成为事实上的展示与交易平台。
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Art Blocks (2020 年 11 月)</h3>
+      <p>
+        由 Erick "Snowfro" Calderon 创立,Art Blocks 开创了<strong>链上生成艺术</strong>:
+        生成脚本住在合约里,token ID 即随机种子。Mint 的过程就是用这个种子运行脚本。
+        Curated 系列包括 <em>Chromie Squiggle</em>(创世作品)、
+        Tyler Hobbs 的 <em>Fidenza</em>、Dmitri Cherniak 的 <em>Ringers</em> ——
+        是 NFT 历史上艺术成就最高的一批作品。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/squiggle.png"
+      label="Chromie Squiggle #0"
+      year="2020"
+    />
+  </div>
+
+  <hr />
+
+  <h2>2021 · 出圈之年</h2>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Beeple《Everydays》以 6,900 万美元成交(2021 年 3 月)</h3>
+      <p>
+        佳士得拍卖 Mike Winkelmann 的 <em>Everydays: The First 5000 Days</em> 以 6,930 万美元落槌,
+        让 NFT 第一次进入主流视野。Token 在 Makers Place 合约上铸造。
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Bored Ape Yacht Club (2021 年 4 月)</h3>
+      <p>
+        Yuga Labs 发行 10,000 只程序生成的猿,铸造价 0.08 ETH。
+        BAYC 开创了 <strong>"持有者享受附加权益"</strong> 模式 ——
+        空投、衍生集、对自己 NFT 的 IP 使用权。
+        它是这一周期里最具象征意义的 PFP 项目。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/bayc.png"
+      label="BAYC #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Mutant Ape Yacht Club (2021 年 8 月)</h3>
+      <p>
+        Yuga 的续作。已有的 BAYC + 一支"血清"可以铸造一只 Mutant,总量 20,000。
+        进一步强化了"价值流向持有者"的循环。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/mayc.png"
+      label="MAYC #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>World of Women (2021 年 7 月)</h3>
+      <p>
+        Yam Karkai 的 10,000 件作品,得到 Reese Witherspoon 等名人助推,
+        成为该周期内话题度最高的女性主导 NFT 项目。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/wow.png"
+      label="World of Women #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Doodles (2021 年 10 月)</h3>
+      <p>
+        由 Burnt Toast、Tulip 与 Poopie 创作的粉彩风角色。
+        Doodles 走的是消费品牌路线 —— 线下活动、动画合作,
+        以及 Pharrell 出任 Chief Brand Officer。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/doodles.png"
+      label="Doodles #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>CLONE X &lt;MNLTH&gt; (2021 年 11 月)</h3>
+      <p>
+        RTFKT × 村上隆 —— 20,000 个 3D 头像,发行后不久 RTFKT 被 Nike 收购。
+        这是 NFT 作为"可穿戴"数字时尚身份层的早期信号。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/clonex.png"
+      label="CloneX #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Pudgy Penguins (2021 年 7 月)</h3>
+      <p>
+        最初只是一次小规模发行,2022 年由 Luca Netz 接手运营后蜕变。
+        新团队把 Pudgies 大力推向主流消费文化 —— 沃尔玛玩具、社交媒体表情包、
+        实体毛绒。如今它是辨识度最高的 NFT 品牌之一。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/pudgy.png"
+      label="Pudgy Penguins #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Loot (2021 年 8 月)</h3>
+      <p>
+        Dom Hofmann 推出的特别项目:8,000 个 NFT,"艺术"是一份 D&amp;D 风格的物品名单,
+        100% 链上 SVG。免费认领。它孕育了围绕社区构建游戏与世界观的生态,
+        与 PFP 完全是另一种 NFT 形态。
+      </p>
+    </div>
+  </div>
+
+  <hr />
+
+  <h2>2022 · 扩张与降温</h2>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Azuki (2022 年 1 月)</h3>
+      <p>
+        Chiru Labs 的动漫风角色 10,000 个,采用荷兰式拍卖。
+        项目还引入了 <strong>ERC-721A</strong> 标准 ——
+        通过单次 SSTORE 实现批量铸造的 gas 优化实现。
+        现在大多数新项目都使用 721A 或其衍生方案。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/azuki.png"
+      label="Azuki #1"
+      year="2022"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Moonbirds (2022 年 4 月)</h3>
+      <p>
+        Kevin Rose 的 PROOF Collective 发行的像素猫头鹰 10,000 只。
+        独有的 "nesting"(筑巢)机制让长期持有者获得更高的稀有度等级。
+        曾短暂登上交易量榜第二。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/moonbirds.png"
+      label="Moonbirds #1"
+      year="2022"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Otherdeed for Otherside (2022 年 5 月)</h3>
+      <p>
+        Yuga 旗下 Otherside 元宇宙的土地销售,共铸造 55,000 块。
+        发售时消耗的 gas 异常巨大(部分用户仅铸造就花了上万美元),
+        让整个行业重新审视 mint 机制设计。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/otherdeed.jpg"
+      label="Otherdeed #1"
+      year="2022"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Milady Maker (2021 年 8 月,2023 年走红)</h3>
+      <p>
+        10,000 件动漫审美的作品。在 Crypto Twitter 上无处不在,
+        部分原因是 Elon Musk 的一条推文。其链上血统衍生出多个派生项目。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/milady.png"
+      label="Milady #1"
+      year="2021"
+    />
+  </div>
+
+  <hr />
+
+  <h2>2023–2025 · 周期之后</h2>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Bitcoin Ordinals (2023 年 1 月)</h3>
+      <p>
+        Casey Rodarmor 的 <em>ord</em> 协议让用户可以把任意内容(包括图像)
+        "刻"到比特币的单个 satoshi 上。它不是 ERC-721,
+        但作为另一条非同质化代币路径吸引了大量关注。
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>NFT 作为基础设施(2023→)</h3>
+      <p>炒作退潮,用例收敛、走向成熟:</p>
+      <ul>
+        <li><strong>身份</strong> — ENS 域名、Farcaster handle、Soulbound 凭证。</li>
+        <li><strong>票务与访问权</strong> — POAP、活动通行证、社群门禁。</li>
+        <li><strong>游戏</strong> — 道具、土地、角色作为 ERC-721 / ERC-1155。</li>
+        <li><strong>真实世界资产</strong> — 房产、产权、证书的代币化。</li>
+        <li><strong>Token-bound 账户</strong> — <a href="https://eips.ethereum.org/EIPS/eip-6551" target="_blank" rel="noopener">EIP-6551</a> 让每个 NFT 拥有自己的智能账户。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Pudgy Penguins → 沃尔玛(2024)</h3>
+      <p>
+        Pudgy 毛绒玩具进驻美国 2,000 多家沃尔玛门店,每件玩具附带兑换码,
+        扫码可铸造一枚 "Forever Pudgy" 特征 NFT。
+        是 NFT 真正进入主流零售的少数案例之一。
+      </p>
+    </div>
+  </div>
+
+  <hr />
+
+  <p class="muted small">
+    发现遗漏或错误?欢迎 <a href="https://github.com/dongri/erc721.xyz/issues" target="_blank" rel="noopener">提交 Issue</a>
+    或 <a href="https://github.com/dongri/erc721.xyz/pulls" target="_blank" rel="noopener">提交 PR</a>。
+  </p>
+</BaseLayout>
+
+<style>
+  .entry {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 1.6rem;
+    align-items: start;
+    margin: 1.8rem 0;
+  }
+  .entry:not(:has(.history-image)) {
+    grid-template-columns: 1fr;
+  }
+  .entry-text > :first-child { margin-top: 0; }
+  .entry-text > :last-child { margin-bottom: 0; }
+
+  .entry :global(.history-image) {
+    width: 100%;
+    max-width: 220px;
+  }
+
+  @media (max-width: 700px) {
+    .entry { grid-template-columns: 1fr; gap: 0.8rem; }
+    .entry :global(.history-image) { max-width: 280px; }
+  }
+</style>

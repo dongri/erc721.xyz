@@ -1,0 +1,182 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="ERC-721 仕様"
+  description="ERC-721 NFT 規格のインターフェース、関数セレクタ、イベント、メタデータスキーマ、関連 EIP へのリンク。"
+  ogPath="/ja/spec/"
+  lang="ja"
+>
+  <h1>ERC-721 仕様</h1>
+  <p class="tagline">
+    EIP-721 — 2018 年 1 月 24 日に Final 化。著者: William Entriken、Dieter Shirley、Jacob Evans、Nastassia Sachs。
+  </p>
+
+  <h2>正典のソース</h2>
+  <ul>
+    <li>
+      公式 Ethereum リポジトリ上の <strong>EIP-721</strong>:
+      <a href="https://eips.ethereum.org/EIPS/eip-721" target="_blank" rel="noopener">eips.ethereum.org/EIPS/eip-721</a>
+    </li>
+    <li>
+      Markdown ソース:
+      <a href="https://github.com/ethereum/EIPs/blob/master/EIPS/eip-721.md" target="_blank" rel="noopener">github.com/ethereum/EIPs · eip-721.md</a>
+    </li>
+    <li>
+      OpenZeppelin の参考実装:
+      <a href="https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC721/ERC721.sol" target="_blank" rel="noopener">OpenZeppelin · ERC721.sol</a>
+    </li>
+    <li>
+      Solidity by Example:
+      <a href="https://solidity-by-example.org/app/erc721/" target="_blank" rel="noopener">solidity-by-example.org/app/erc721</a>
+    </li>
+  </ul>
+
+  <h2>必須インターフェース</h2>
+  <pre><code>{`pragma solidity ^0.8.0;
+
+interface ERC721 /* is ERC165 */ {
+  /// @dev NFT の所有権が何らかの方法で変わったときに必ず emit する。
+  event Transfer(address indexed from, address indexed to, uint256 indexed tokenId);
+
+  /// @dev approve(...) 成功時に必ず emit する。
+  event Approval(address indexed owner, address indexed approved, uint256 indexed tokenId);
+
+  /// @dev setApprovalForAll(...) 成功時に必ず emit する。
+  event ApprovalForAll(address indexed owner, address indexed operator, bool approved);
+
+  function balanceOf(address owner) external view returns (uint256);
+  function ownerOf(uint256 tokenId) external view returns (address);
+
+  function safeTransferFrom(address from, address to, uint256 tokenId, bytes calldata data) external payable;
+  function safeTransferFrom(address from, address to, uint256 tokenId) external payable;
+  function transferFrom(address from, address to, uint256 tokenId) external payable;
+
+  function approve(address approved, uint256 tokenId) external payable;
+  function setApprovalForAll(address operator, bool approved) external;
+
+  function getApproved(uint256 tokenId) external view returns (address);
+  function isApprovedForAll(address owner, address operator) external view returns (bool);
+}`}</code></pre>
+
+  <h2>オプション: メタデータ拡張</h2>
+  <p>ほぼすべてのコレクションが実装している拡張で、これがあるから NFT を表示できます。</p>
+  <pre><code>{`interface ERC721Metadata /* is ERC721 */ {
+  function name() external view returns (string memory);
+  function symbol() external view returns (string memory);
+  function tokenURI(uint256 tokenId) external view returns (string memory);
+}`}</code></pre>
+
+  <h2>オプション: Enumerable 拡張</h2>
+  <p>イテレーションを公開したいコントラクト向け。ミントコストが上がるためメインネットの大型コレクションでの採用は少なめです。</p>
+  <pre><code>{`interface ERC721Enumerable /* is ERC721 */ {
+  function totalSupply() external view returns (uint256);
+  function tokenByIndex(uint256 index) external view returns (uint256);
+  function tokenOfOwnerByIndex(address owner, uint256 index) external view returns (uint256);
+}`}</code></pre>
+
+  <h2>レシーバ・フック</h2>
+  <p>
+    <code>safeTransferFrom</code> がコントラクト宛の転送時に呼び出します。
+    指定のマジック値を返さなければ転送が revert する仕組みで、
+    NFT を扱えないコントラクトに永久にロックされてしまうのを防ぎます。
+  </p>
+  <pre><code>{`interface ERC721TokenReceiver {
+  function onERC721Received(
+    address operator,
+    address from,
+    uint256 tokenId,
+    bytes calldata data
+  ) external returns (bytes4);
+  // 必ず 0x150b7a02 (== bytes4(keccak256("onERC721Received(address,address,uint256,bytes)"))) を返す。
+}`}</code></pre>
+
+  <h2>関数セレクタ</h2>
+  <p>
+    <code>keccak256(シグネチャ)</code> の先頭 4 バイト。トランザクションの calldata に乗るのも、
+    <a href="/ja/viewer/">ビューア</a>が <code>eth_call</code> で送るのもこの値です。
+  </p>
+  <table>
+    <thead><tr><th>関数</th><th>セレクタ</th></tr></thead>
+    <tbody>
+      <tr><td><code>balanceOf(address)</code></td><td><code>0x70a08231</code></td></tr>
+      <tr><td><code>ownerOf(uint256)</code></td><td><code>0x6352211e</code></td></tr>
+      <tr><td><code>transferFrom(address,address,uint256)</code></td><td><code>0x23b872dd</code></td></tr>
+      <tr><td><code>safeTransferFrom(address,address,uint256)</code></td><td><code>0x42842e0e</code></td></tr>
+      <tr><td><code>safeTransferFrom(address,address,uint256,bytes)</code></td><td><code>0xb88d4fde</code></td></tr>
+      <tr><td><code>approve(address,uint256)</code></td><td><code>0x095ea7b3</code></td></tr>
+      <tr><td><code>setApprovalForAll(address,bool)</code></td><td><code>0xa22cb465</code></td></tr>
+      <tr><td><code>getApproved(uint256)</code></td><td><code>0x081812fc</code></td></tr>
+      <tr><td><code>isApprovedForAll(address,address)</code></td><td><code>0xe985e9c5</code></td></tr>
+      <tr><td><code>name()</code></td><td><code>0x06fdde03</code></td></tr>
+      <tr><td><code>symbol()</code></td><td><code>0x95d89b41</code></td></tr>
+      <tr><td><code>tokenURI(uint256)</code></td><td><code>0xc87b56dd</code></td></tr>
+      <tr><td><code>supportsInterface(bytes4)</code></td><td><code>0x01ffc9a7</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>ERC-165 インターフェース ID</h2>
+  <p>各インターフェースに含まれるセレクタ全部の XOR。<code>supportsInterface</code> でサポート判定に使います。</p>
+  <table>
+    <tbody>
+      <tr><td><code>ERC721</code></td><td><code>0x80ac58cd</code></td></tr>
+      <tr><td><code>ERC721Metadata</code></td><td><code>0x5b5e139f</code></td></tr>
+      <tr><td><code>ERC721Enumerable</code></td><td><code>0x780e9d63</code></td></tr>
+      <tr><td><code>ERC721TokenReceiver</code></td><td><code>0x150b7a02</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>メタデータ JSON スキーマ</h2>
+  <p>
+    <code>tokenURI(id)</code> は JSON ドキュメントの URI を返します。
+    EIP-721 が定める最小スキーマは次のとおり:
+  </p>
+  <pre><code>{`{
+  "title": "Asset Metadata",
+  "type": "object",
+  "properties": {
+    "name":        { "type": "string", "description": "アセットの識別子" },
+    "description": { "type": "string", "description": "アセットの説明" },
+    "image":       { "type": "string", "description": "リソースの URI (320×320 程度以上を推奨)" }
+  }
+}`}</code></pre>
+  <p>
+    OpenSea がここに <code>attributes</code>、<code>animation_url</code>、
+    <code>external_url</code>、<code>background_color</code> を加え、
+    今ではほぼ業界標準として多くのマーケットプレイスやウォレットが認識する拡張になっています。
+    <a href="https://docs.opensea.io/docs/metadata-standards" target="_blank" rel="noopener">OpenSea metadata standards</a> 参照。
+  </p>
+
+  <h2>URI のポイント先</h2>
+  <p>URI のスキームでメタデータの実体がどこに存在するかが決まります:</p>
+  <ul>
+    <li><code>ipfs://Qm…</code> — IPFS、コンテンツアドレス指定。多くのブルーチップが採用。</li>
+    <li><code>ar://…</code> — Arweave、永続ストレージ。</li>
+    <li><code>https://…</code> — 中央集権ホスト。安価だがチームに変更/差し替え権限あり。</li>
+    <li><code>data:application/json;base64,…</code> — 完全オンチェーン (メタデータ + 場合により SVG アートをコントラクトコードに埋め込み)。Loot、Nouns、Chain Runners など。</li>
+  </ul>
+
+  <h2>よくある落とし穴</h2>
+  <ul>
+    <li><strong>CryptoPunks はこの仕様より前。</strong> オリジナルの Larva Labs コントラクトは <code>punkIndexToAddress</code> や <code>buyPunk</code> を使い、<code>ownerOf</code> や <code>safeTransferFrom</code> はありません。マーケットプレイス互換のため ERC-721 にラップした版が別途あります。</li>
+    <li><strong>トークン ID は連番とは限らない。</strong> ハッシュやコンテンツのフィンガープリント、レアな ID を事前に割り当てるなど多様。<code>id ∈ [0, totalSupply)</code> を仮定しないこと。</li>
+    <li><strong><code>tokenURI</code> は変わり得る。</strong> 多くのコントラクトに admin が変更可能な <code>baseURI</code> があり、URI が IPFS/Arweave のコンテンツハッシュでない限りメタデータは可変だと考えるべきです。</li>
+    <li><strong>ロイヤリティは別仕様。</strong> EIP-721 はロイヤリティを定義していません。<a href="https://eips.ethereum.org/EIPS/eip-2981" target="_blank" rel="noopener">EIP-2981</a> がオプトインのオンチェーン・ロイヤリティ規格です。</li>
+  </ul>
+
+  <h2>知っておきたい関連 EIP</h2>
+  <ul>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-165" target="_blank" rel="noopener">EIP-165</a> — インターフェース検出 (<code>supportsInterface</code>)。</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-1155" target="_blank" rel="noopener">EIP-1155</a> — マルチトークン規格 (FT と NFT 混在、バッチ転送)。</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-2981" target="_blank" rel="noopener">EIP-2981</a> — NFT ロイヤリティ規格。</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-4906" target="_blank" rel="noopener">EIP-4906</a> — メタデータ更新イベント。</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-4907" target="_blank" rel="noopener">EIP-4907</a> — レンタル NFT (<code>user</code> と <code>owner</code> を分離)。</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-5192" target="_blank" rel="noopener">EIP-5192</a> — Soulbound (転送不能) トークン。</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-6551" target="_blank" rel="noopener">EIP-6551</a> — Token-bound アカウント (NFT ごとにスマートアカウントを持たせる)。</li>
+  </ul>
+
+  <p class="muted small">
+    実際に動くところを見たくなったら、<a href="/ja/viewer/">ビューア</a>で本物のコントラクトを叩いてみてください。
+  </p>
+</BaseLayout>

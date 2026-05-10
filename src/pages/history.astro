@@ -1,0 +1,383 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HistoryImage from '../components/HistoryImage.astro';
+---
+
+<BaseLayout
+  title="A Brief History of NFTs"
+  description="From Quantum (2014) to today's blue chips. The technical and cultural milestones that shaped non-fungible tokens."
+  ogPath="/history/"
+>
+  <h1>A Brief History of NFTs</h1>
+  <p class="tagline">
+    From a 2014 art experiment on Namecoin to a multi-billion-dollar standard. Live previews
+    are fetched on demand from each contract — they're real NFTs, not screenshots.
+  </p>
+
+  <h2>2014–2017 · Pre-standard era</h2>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Quantum (2014)</h3>
+      <p>
+        The first widely cited "NFT": a generative octagon-pixel piece by artist Kevin McCoy and
+        technologist Anil Dash, registered on the Namecoin blockchain at New Rhizome's
+        "Seven on Seven" event. There was no standard yet — it was a concept demo.
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Etheria (2015)</h3>
+      <p>
+        A 457-tile virtual world by Cyrus Adkisson, deployed in October 2015. Likely the first
+        Ethereum-based NFT-style project. Tiles sat dormant for years until being rediscovered
+        and bought up in 2021.
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Curio Cards (May 2017) and Rare Pepes</h3>
+      <p>
+        <a href="https://www.curio.cards" target="_blank" rel="noopener">Curio Cards</a> —
+        arguably the first art series on Ethereum, predating ERC-721 (it used a custom
+        contract). Around the same time, the Counterparty/Rare Pepes scene was thriving on
+        Bitcoin.
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>CryptoPunks (June 2017)</h3>
+      <p>
+        Larva Labs (Matt Hall, John Watkinson) released 10,000 unique 24×24 pixel characters,
+        free to claim. The contract <em>predates</em> ERC-721 — it has its own
+        <code>buyPunk</code> / <code>punkIndexToAddress</code> interface. A wrapped ERC-721
+        version exists for marketplace compatibility. Punks became the cultural anchor of NFTs.
+      </p>
+      <p class="muted small">
+        Original contract: <code>0xb47e3cd837dDF8e4c57F05d70Ab865de6e193BBB</code> (CryptoPunksMarket).
+        See <a href="https://www.larvalabs.com/cryptopunks" target="_blank" rel="noopener">larvalabs.com/cryptopunks</a>.
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/cryptopunks.png"
+      label="CryptoPunk #7804"
+      year="2017"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>CryptoKitties (October 2017)</h3>
+      <p>
+        Dapper Labs released a breeding game where each cat was a unique ERC-721. The launch
+        famously congested the Ethereum network. CryptoKitties drove the finalisation of
+        EIP-721 — Dieter Shirley (CTO, Dapper) is one of its authors.
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/cryptokitties.png"
+      label="CryptoKitties #1"
+      year="2017"
+    />
+  </div>
+
+  <hr />
+
+  <h2>2018–2020 · Standardisation and generative art</h2>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>EIP-721 finalised (January 2018)</h3>
+      <p>
+        The standard ships. Wallets, indexers, and marketplaces converge on a single interface.
+        OpenSea (founded December 2017) becomes the de-facto storefront.
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Art Blocks (November 2020)</h3>
+      <p>
+        Founded by Erick "Snowfro" Calderon, Art Blocks pioneered <strong>generative art on-chain</strong>:
+        the script lives in the contract, the random seed is the token ID. Mint = run script with seed.
+        Curated drops include <em>Chromie Squiggle</em> (the genesis project), <em>Fidenza</em>
+        by Tyler Hobbs, and <em>Ringers</em> by Dmitri Cherniak — among the most artistically
+        significant NFT works.
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/squiggle.png"
+      label="Chromie Squiggle #0"
+      year="2020"
+    />
+  </div>
+
+  <hr />
+
+  <h2>2021 · The mainstream year</h2>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Beeple's "Everydays" sells for $69M (March 2021)</h3>
+      <p>
+        Christie's auctions Mike Winkelmann's <em>Everydays: The First 5000 Days</em> for
+        $69.3M, signalling NFTs to the wider world. The token was minted on the Makers Place
+        contract.
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Bored Ape Yacht Club (April 2021)</h3>
+      <p>
+        Yuga Labs' 10,000 procedurally-generated apes mint at 0.08 ETH each. BAYC pioneered
+        the <strong>"holders get extras"</strong> model — airdrops, side-collections, IP
+        rights to your ape. It became the canonical PFP collection of the cycle.
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/bayc.png"
+      label="BAYC #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Mutant Ape Yacht Club (August 2021)</h3>
+      <p>
+        Yuga's follow-up — an existing BAYC + a "serum" mints a Mutant. 20,000 supply.
+        Reinforced the "value flows to holders" loop.
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/mayc.png"
+      label="MAYC #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>World of Women (July 2021)</h3>
+      <p>
+        Yam Karkai's 10,000-piece collection became the highest-profile women-led NFT project
+        of the cycle, championed by Reese Witherspoon and others.
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/wow.png"
+      label="World of Women #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Doodles (October 2021)</h3>
+      <p>
+        Pastel-coloured characters from Burnt Toast, Tulip, and Poopie. Doodles leaned into a
+        consumer-brand aesthetic — events, animation deals, and a partnership with Pharrell
+        as Chief Brand Officer.
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/doodles.png"
+      label="Doodles #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>CLONE X &lt;MNLTH&gt; (November 2021)</h3>
+      <p>
+        RTFKT × Takashi Murakami — 20,000 3D avatars launched as RTFKT was acquired by Nike.
+        A glimpse at NFTs as the identity layer for "wearable" digital fashion.
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/clonex.png"
+      label="CloneX #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Pudgy Penguins (July 2021)</h3>
+      <p>
+        A small drop that became a phenomenon after the original team was replaced by Luca
+        Netz in 2022. The new team aggressively pushed Pudgies into mainstream consumer
+        culture — Walmart toys, social media stickers, IRL plushies. Today it's one of the
+        most recognisable NFT brands.
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/pudgy.png"
+      label="Pudgy Penguins #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Loot (August 2021)</h3>
+      <p>
+        A radical 8,000-NFT drop by Dom Hofmann: the "art" was a list of D&amp;D-style item
+        names, fully on-chain SVG. Free to claim. It seeded an ecosystem of community-built
+        games and lore — a different shape of NFT than PFPs.
+      </p>
+    </div>
+  </div>
+
+  <hr />
+
+  <h2>2022 · Expansion and cooling</h2>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Azuki (January 2022)</h3>
+      <p>
+        Chiru Labs' 10,000 anime-styled characters mint via a Dutch auction. The project
+        introduced the <strong>ERC-721A</strong> standard — a gas-optimised implementation
+        that batch-mints with a single SSTORE. Most modern collections use 721A or its
+        descendants.
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/azuki.png"
+      label="Azuki #1"
+      year="2022"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Moonbirds (April 2022)</h3>
+      <p>
+        Kevin Rose's PROOF Collective mint — pixel owls, 10,000 supply. Notable for the
+        "nesting" mechanic: holding longer increased rarity tier. Briefly the second-largest
+        collection by volume.
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/moonbirds.png"
+      label="Moonbirds #1"
+      year="2022"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Otherdeed for Otherside (May 2022)</h3>
+      <p>
+        Yuga's land sale for the Otherside metaverse. 55,000 plots minted. The launch
+        consumed enormous amounts of gas (some users paid &gt; $10K just to mint), prompting
+        industry-wide rethinking of mint mechanics.
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/otherdeed.jpg"
+      label="Otherdeed #1"
+      year="2022"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Milady Maker (August 2021, momentum in 2023)</h3>
+      <p>
+        A 10,000-piece anime-aesthetic collection that became culturally inescapable on
+        crypto-Twitter, partly thanks to a high-profile Elon Musk tweet. The project's
+        on-chain lineage spawned multiple derivative collections.
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/milady.png"
+      label="Milady #1"
+      year="2021"
+    />
+  </div>
+
+  <hr />
+
+  <h2>2023–2025 · Beyond the cycle</h2>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Bitcoin Ordinals (January 2023)</h3>
+      <p>
+        Casey Rodarmor's <em>ord</em> protocol enabled inscribing arbitrary content
+        (including images) onto individual satoshis on Bitcoin. Not ERC-721 — but a
+        parallel non-fungible-token model that captured significant attention.
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>NFTs as infrastructure (2023→)</h3>
+      <p>The hype subsided; the use cases narrowed and matured:</p>
+      <ul>
+        <li><strong>Identity</strong> — ENS domains, Farcaster handles, soulbound credentials.</li>
+        <li><strong>Tickets and access</strong> — POAPs, event passes, gated communities.</li>
+        <li><strong>Gaming</strong> — in-game items, land, characters as ERC-721 / ERC-1155.</li>
+        <li><strong>Real-world assets</strong> — tokenised real estate, deeds, certificates.</li>
+        <li><strong>Token-bound accounts</strong> — <a href="https://eips.ethereum.org/EIPS/eip-6551" target="_blank" rel="noopener">EIP-6551</a> gives every NFT its own smart account.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Pudgy Penguins → Walmart (2024)</h3>
+      <p>
+        Pudgy plush toys launched in 2,000+ Walmart stores with a "redeem on-chain" twist:
+        each toy ships with a code that mints a "Forever Pudgy" trait NFT. A rare example of
+        NFTs reaching genuine mainstream retail.
+      </p>
+    </div>
+  </div>
+
+  <hr />
+
+  <p class="muted small">
+    Spotted an error or missing project? <a href="https://github.com/dongri/erc721.xyz/issues" target="_blank" rel="noopener">Open an issue</a>
+    or <a href="https://github.com/dongri/erc721.xyz/pulls" target="_blank" rel="noopener">send a PR</a>.
+  </p>
+</BaseLayout>
+
+<style>
+  .entry {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 1.6rem;
+    align-items: start;
+    margin: 1.8rem 0;
+  }
+  /* Entries without an image collapse to a single column. */
+  .entry:not(:has(.history-image)) {
+    grid-template-columns: 1fr;
+  }
+  .entry-text > :first-child { margin-top: 0; }
+  .entry-text > :last-child { margin-bottom: 0; }
+
+  .entry :global(.history-image) {
+    width: 100%;
+    max-width: 220px;
+  }
+
+  @media (max-width: 700px) {
+    .entry { grid-template-columns: 1fr; gap: 0.8rem; }
+    .entry :global(.history-image) { max-width: 280px; }
+  }
+</style>

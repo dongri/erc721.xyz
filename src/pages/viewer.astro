@@ -1,0 +1,448 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CHAINS } from '../lib/chains';
+
+const examples = [
+  { chain: 'ethereum', label: 'BAYC #1',     contract: '0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D', tokenId: '1' },
+  { chain: 'ethereum', label: 'Azuki #1',    contract: '0xED5AF388653567Af2F388E6224dC7C4b3241C544', tokenId: '1' },
+  { chain: 'ethereum', label: 'Doodles #1',  contract: '0x8a90CAb2b38dba80c64b7734e58Ee1dB38B8992e', tokenId: '1' },
+  { chain: 'ethereum', label: 'Pudgy #420',  contract: '0xBd3531dA5CF5857e7CfAA92426877b022e612cf8', tokenId: '420' },
+  { chain: 'base',     label: 'Base name',   contract: '0x03c4738Ee98aE44591e1A4A4F3CaB6641d95DD9a', tokenId: '1' },
+];
+---
+
+<BaseLayout
+  title="NFT Viewer"
+  description="Look up any ERC-721 NFT by contract address and token ID. Reads tokenURI() directly on-chain via JSON-RPC."
+  ogPath="/viewer/"
+>
+  <h1>NFT Viewer</h1>
+  <p class="tagline">
+    Enter a contract address and token ID. We call <code>tokenURI(uint256)</code> on-chain via JSON-RPC,
+    then resolve metadata through the public IPFS gateway. No wallet, no backend.
+  </p>
+
+  <form id="viewer-form" class="viewer-form" autocomplete="off">
+    <div class="row">
+      <label>
+        <span class="label">chain</span>
+        <select name="chain" id="f-chain">
+          {CHAINS.map((c) => <option value={c.key}>{c.name}</option>)}
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label>
+        <span class="label">contract address</span>
+        <input type="text" name="contract" id="f-contract" placeholder="0x…" required spellcheck="false" />
+      </label>
+    </div>
+    <div class="row two">
+      <label>
+        <span class="label">token id</span>
+        <input type="text" name="tokenId" id="f-tokenId" placeholder="1" required spellcheck="false" />
+      </label>
+      <label>
+        <span class="label">ipfs gateway <span class="dim">(optional)</span></span>
+        <input type="text" name="ipfsGateway" id="f-ipfs" placeholder="https://ipfs.io/ipfs/" spellcheck="false" />
+      </label>
+    </div>
+    <div class="row">
+      <label>
+        <span class="label">rpc override <span class="dim">(optional — your Alchemy/Infura URL)</span></span>
+        <input type="text" name="rpc" id="f-rpc" placeholder="https://eth-mainnet.g.alchemy.com/v2/YOUR_KEY" spellcheck="false" />
+      </label>
+    </div>
+    <div class="row actions">
+      <button type="submit" id="f-submit">fetch nft</button>
+      <button type="button" id="f-share" class="secondary">share link</button>
+    </div>
+  </form>
+
+  <div class="examples">
+    <span class="dim small mono">examples:</span>
+    {examples.map((e) => (
+      <button
+        type="button"
+        class="ex"
+        data-chain={e.chain}
+        data-contract={e.contract}
+        data-tokenid={e.tokenId}
+      >{e.label}</button>
+    ))}
+  </div>
+
+  <div id="viewer-status" class="status" hidden></div>
+  <div id="viewer-result" class="result" hidden></div>
+
+  <details class="howto">
+    <summary>How does this work?</summary>
+    <p>
+      The viewer is 100% client-side. When you click <code>fetch nft</code>, the browser:
+    </p>
+    <ol>
+      <li>ABI-encodes a call to <code>tokenURI(uint256)</code> using selector <code>0xc87b56dd</code> + the padded token ID.</li>
+      <li>POSTs an <code>eth_call</code> JSON-RPC request to a public endpoint for the chosen chain.</li>
+      <li>Decodes the returned ABI-encoded string. If it starts with <code>ipfs://</code> it gets resolved through a public IPFS gateway.</li>
+      <li>Fetches the metadata JSON, then resolves the <code>image</code> field the same way.</li>
+    </ol>
+    <p class="muted small">
+      Public RPCs rate-limit aggressively. For reliable work, paste your own Alchemy or Infura URL above —
+      it stays in your browser and is never sent anywhere else.
+    </p>
+  </details>
+</BaseLayout>
+
+<style>
+  .viewer-form {
+    margin: 1.5rem 0;
+    padding: 1.4rem 1.5rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .row { margin: 0.8rem 0; }
+  .row.two {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 0.8rem;
+  }
+  @media (max-width: 600px) { .row.two { grid-template-columns: 1fr; } }
+  .row.actions {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.2rem;
+  }
+  .label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--fg-muted);
+    text-transform: lowercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.3rem;
+  }
+  .examples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+  .examples .ex {
+    background: transparent;
+    color: var(--fg-muted);
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.7rem;
+    font-size: 0.82rem;
+    border-radius: 3px;
+  }
+  .examples .ex:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .status {
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius);
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    margin: 1rem 0;
+  }
+  .status.loading {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    color: var(--fg-muted);
+  }
+  .status.error {
+    background: #2a1010;
+    border: 1px solid #6b1f1f;
+    color: var(--err);
+  }
+
+  .result { margin: 1.5rem 0; }
+
+  .howto {
+    margin: 2rem 0;
+    padding: 1rem 1.2rem;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .howto summary { cursor: pointer; font-family: var(--mono); color: var(--accent); }
+</style>
+
+<!--
+  The result card is built via JS innerHTML; Astro's default scoped styles add
+  a per-component attribute to template elements only, so descendants created
+  at runtime never match. These rules are scoped under #viewer-result instead
+  so they apply to the dynamic content without leaking to other pages.
+-->
+<style is:global>
+  #viewer-result .result-card {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    align-items: stretch;
+  }
+  @media (max-width: 720px) {
+    #viewer-result .result-card { grid-template-columns: 1fr; }
+  }
+  #viewer-result .result-art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background:
+      repeating-conic-gradient(var(--bg-elev-2) 0 25%, var(--bg-elev) 0 50%) 50% / 24px 24px;
+    overflow: hidden;
+    border-right: 1px solid var(--border);
+  }
+  @media (max-width: 720px) {
+    #viewer-result .result-art { border-right: 0; border-bottom: 1px solid var(--border); }
+  }
+  #viewer-result .result-art > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #viewer-result .result-art img,
+  #viewer-result .result-art video,
+  #viewer-result .result-art iframe {
+    object-fit: contain;
+    background: #000;
+    border: 0;
+    display: block;
+  }
+  #viewer-result .result-meta { padding: 1.2rem 1.4rem; }
+  #viewer-result .result-meta h2 { margin: 0 0 0.4rem; font-size: 1.3rem; font-family: var(--mono); }
+  #viewer-result .result-meta h2::before { content: ""; }
+  #viewer-result .result-coll {
+    color: var(--fg-muted);
+    font-family: var(--mono);
+    font-size: 0.9rem;
+  }
+  #viewer-result .kv {
+    margin: 1rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+  }
+  #viewer-result .kv > div {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 0.6rem;
+    padding: 0.3rem 0;
+    border-top: 1px dashed var(--border);
+  }
+  #viewer-result .kv .k { color: var(--fg-dim); }
+  #viewer-result .kv .v { word-break: break-all; }
+  #viewer-result .desc { color: var(--fg-muted); font-size: 0.95rem; margin-top: 0.6rem; }
+
+  #viewer-result .traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.8rem;
+  }
+  #viewer-result .trait {
+    background: var(--bg-elev-2);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.6rem;
+    border-radius: 3px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+  }
+  #viewer-result .trait .t { color: var(--fg-dim); }
+  #viewer-result .trait .v { color: var(--fg); }
+
+  #viewer-result .warnings {
+    margin: 1rem 0 0;
+    padding: 0.6rem 0.8rem;
+    background: var(--bg-elev-2);
+    border-left: 3px solid var(--warn);
+    color: var(--warn);
+    font-family: var(--mono);
+    font-size: 0.82rem;
+  }
+  #viewer-result .warnings ul { margin: 0; padding-left: 1.2rem; }
+</style>
+
+<script>
+  import { CHAINS, CHAIN_BY_KEY } from '../lib/chains';
+  import { fetchNFT, type NFTResult } from '../lib/erc721';
+
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) =>
+    document.getElementById(id) as T;
+
+  const form = $<HTMLFormElement>('viewer-form');
+  const chainEl = $<HTMLSelectElement>('f-chain');
+  const contractEl = $<HTMLInputElement>('f-contract');
+  const tokenEl = $<HTMLInputElement>('f-tokenId');
+  const ipfsEl = $<HTMLInputElement>('f-ipfs');
+  const rpcEl = $<HTMLInputElement>('f-rpc');
+  const submitEl = $<HTMLButtonElement>('f-submit');
+  const shareEl = $<HTMLButtonElement>('f-share');
+  const statusEl = $('viewer-status');
+  const resultEl = $('viewer-result');
+
+  // Hydrate from URL params (shareable links).
+  const params = new URLSearchParams(location.search);
+  const initial = {
+    chain: params.get('chain') ?? 'ethereum',
+    contract: params.get('contract') ?? '',
+    tokenId: params.get('tokenId') ?? '',
+  };
+  if (CHAIN_BY_KEY[initial.chain]) chainEl.value = initial.chain;
+  contractEl.value = initial.contract;
+  tokenEl.value = initial.tokenId;
+
+  // Wire example buttons.
+  document.querySelectorAll<HTMLButtonElement>('button.ex').forEach((b) => {
+    b.addEventListener('click', () => {
+      chainEl.value = b.dataset.chain ?? 'ethereum';
+      contractEl.value = b.dataset.contract ?? '';
+      tokenEl.value = b.dataset.tokenid ?? '';
+      form.requestSubmit();
+    });
+  });
+
+  shareEl.addEventListener('click', async () => {
+    const u = new URL(location.href);
+    u.search = '';
+    u.searchParams.set('chain', chainEl.value);
+    u.searchParams.set('contract', contractEl.value.trim());
+    u.searchParams.set('tokenId', tokenEl.value.trim());
+    history.replaceState(null, '', u.toString());
+    try {
+      await navigator.clipboard.writeText(u.toString());
+      shareEl.textContent = 'copied ✓';
+      setTimeout(() => (shareEl.textContent = 'share link'), 1500);
+    } catch {
+      shareEl.textContent = 'updated url';
+      setTimeout(() => (shareEl.textContent = 'share link'), 1500);
+    }
+  });
+
+  let pending: AbortController | null = null;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const chainKey = chainEl.value;
+    const chain = CHAIN_BY_KEY[chainKey] ?? CHAINS[0];
+    const contract = contractEl.value.trim();
+    const tokenId = tokenEl.value.trim();
+    const ipfsGateway = ipfsEl.value.trim() || undefined;
+    const rpcUrl = rpcEl.value.trim() || undefined;
+
+    if (!contract || !tokenId) return;
+
+    pending?.abort();
+    pending = new AbortController();
+
+    setStatus('loading', `eth_call → ${rpcUrl ?? chain.rpc} …`);
+    resultEl.hidden = true;
+    submitEl.disabled = true;
+
+    try {
+      const data = await fetchNFT(chain, contract, tokenId, {
+        rpcUrl,
+        ipfsGateway,
+        signal: pending.signal,
+      });
+      renderResult(data);
+      setStatus(null);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      setStatus('error', `failed: ${msg}`);
+    } finally {
+      submitEl.disabled = false;
+    }
+  });
+
+  function setStatus(kind: 'loading' | 'error' | null, text = '') {
+    if (!kind) {
+      statusEl.hidden = true;
+      return;
+    }
+    statusEl.hidden = false;
+    statusEl.className = `status ${kind}`;
+    statusEl.textContent = text;
+  }
+
+  function escapeHtml(s: string): string {
+    return s.replace(/[&<>"']/g, (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!),
+    );
+  }
+
+  function renderResult(d: NFTResult) {
+    const meta = d.metadata ?? {};
+    const title = meta.name
+      ? String(meta.name)
+      : `${d.collectionName ?? 'Token'} #${d.tokenId}`;
+    const desc = meta.description ? String(meta.description) : '';
+    const traits = Array.isArray(meta.attributes) ? meta.attributes : [];
+    const explorerLink = d.chain.explorerToken(d.contract, d.tokenId);
+
+    const imgHtml = d.imageURL
+      ? renderMedia(d.imageURL)
+      : `<div class="dim mono small">no image</div>`;
+
+    resultEl.innerHTML = `
+      <div class="result-card">
+        <div class="result-art">${imgHtml}</div>
+        <div class="result-meta">
+          <div class="result-coll">${escapeHtml(d.collectionName ?? '')} ${d.collectionSymbol ? `<span class="dim">(${escapeHtml(d.collectionSymbol)})</span>` : ''}</div>
+          <h2>${escapeHtml(title)}</h2>
+          ${desc ? `<p class="desc">${escapeHtml(desc)}</p>` : ''}
+          ${
+            traits.length
+              ? `<div class="traits">${traits
+                  .map(
+                    (t) =>
+                      `<div class="trait"><span class="t">${escapeHtml(String(t.trait_type ?? ''))}:</span> <span class="v">${escapeHtml(String(t.value ?? ''))}</span></div>`,
+                  )
+                  .join('')}</div>`
+              : ''
+          }
+          <div class="kv">
+            <div><span class="k">chain</span><span class="v">${escapeHtml(d.chain.name)} (id ${d.chain.id})</span></div>
+            <div><span class="k">contract</span><span class="v"><a href="${escapeHtml(d.chain.explorer)}/address/${escapeHtml(d.contract)}" target="_blank" rel="noopener">${escapeHtml(d.contract)}</a></span></div>
+            <div><span class="k">tokenId</span><span class="v">${escapeHtml(d.tokenId)}</span></div>
+            ${d.owner ? `<div><span class="k">owner</span><span class="v"><a href="${escapeHtml(d.chain.explorer)}/address/${escapeHtml(d.owner)}" target="_blank" rel="noopener">${escapeHtml(d.owner)}</a></span></div>` : ''}
+            ${d.tokenURI ? `<div><span class="k">tokenURI</span><span class="v">${escapeHtml(d.tokenURI)}</span></div>` : ''}
+            ${d.resolvedURI && d.resolvedURI !== d.tokenURI ? `<div><span class="k">resolved</span><span class="v"><a href="${escapeHtml(d.resolvedURI)}" target="_blank" rel="noopener">${escapeHtml(d.resolvedURI)}</a></span></div>` : ''}
+            <div><span class="k">explorer</span><span class="v"><a href="${escapeHtml(explorerLink)}" target="_blank" rel="noopener">view on ${escapeHtml(d.chain.explorer.replace(/^https?:\/\//, ''))}</a></span></div>
+          </div>
+          ${
+            d.warnings.length
+              ? `<div class="warnings"><ul>${d.warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}</ul></div>`
+              : ''
+          }
+        </div>
+      </div>
+    `;
+    resultEl.hidden = false;
+  }
+
+  function renderMedia(url: string): string {
+    const lower = url.toLowerCase();
+    const safe = escapeHtml(url);
+    if (lower.endsWith('.mp4') || lower.endsWith('.webm') || lower.endsWith('.mov')) {
+      return `<video src="${safe}" controls autoplay muted loop playsinline></video>`;
+    }
+    if (lower.endsWith('.html') || lower.endsWith('.htm')) {
+      return `<iframe src="${safe}" sandbox="allow-scripts" loading="lazy"></iframe>`;
+    }
+    return `<img src="${safe}" alt="" loading="lazy" />`;
+  }
+
+  // Auto-fetch if URL had params.
+  if (initial.contract && initial.tokenId) form.requestSubmit();
+</script>

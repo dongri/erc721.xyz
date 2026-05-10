@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="ERC-721 规范"
+  description="ERC-721 NFT 标准的接口、函数选择器、事件、元数据模式以及相关 EIP 链接。"
+  ogPath="/zh/spec/"
+  lang="zh-Hans"
+>
+  <h1>ERC-721 规范</h1>
+  <p class="tagline">
+    EIP-721 — 于 2018 年 1 月 24 日定稿。作者:William Entriken、Dieter Shirley、Jacob Evans、Nastassia Sachs。
+  </p>
+
+  <h2>权威来源</h2>
+  <ul>
+    <li>
+      官方 Ethereum 仓库中的 <strong>EIP-721</strong>:
+      <a href="https://eips.ethereum.org/EIPS/eip-721" target="_blank" rel="noopener">eips.ethereum.org/EIPS/eip-721</a>
+    </li>
+    <li>
+      Markdown 源文件:
+      <a href="https://github.com/ethereum/EIPs/blob/master/EIPS/eip-721.md" target="_blank" rel="noopener">github.com/ethereum/EIPs · eip-721.md</a>
+    </li>
+    <li>
+      OpenZeppelin 参考实现:
+      <a href="https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC721/ERC721.sol" target="_blank" rel="noopener">OpenZeppelin · ERC721.sol</a>
+    </li>
+    <li>
+      Solidity by Example:
+      <a href="https://solidity-by-example.org/app/erc721/" target="_blank" rel="noopener">solidity-by-example.org/app/erc721</a>
+    </li>
+  </ul>
+
+  <h2>必选接口</h2>
+  <pre><code>{`pragma solidity ^0.8.0;
+
+interface ERC721 /* is ERC165 */ {
+  /// @dev 任意 NFT 所有权变更时,必须 emit。
+  event Transfer(address indexed from, address indexed to, uint256 indexed tokenId);
+
+  /// @dev approve(...) 成功时必须 emit。
+  event Approval(address indexed owner, address indexed approved, uint256 indexed tokenId);
+
+  /// @dev setApprovalForAll(...) 成功时必须 emit。
+  event ApprovalForAll(address indexed owner, address indexed operator, bool approved);
+
+  function balanceOf(address owner) external view returns (uint256);
+  function ownerOf(uint256 tokenId) external view returns (address);
+
+  function safeTransferFrom(address from, address to, uint256 tokenId, bytes calldata data) external payable;
+  function safeTransferFrom(address from, address to, uint256 tokenId) external payable;
+  function transferFrom(address from, address to, uint256 tokenId) external payable;
+
+  function approve(address approved, uint256 tokenId) external payable;
+  function setApprovalForAll(address operator, bool approved) external;
+
+  function getApproved(uint256 tokenId) external view returns (address);
+  function isApprovedForAll(address owner, address operator) external view returns (bool);
+}`}</code></pre>
+
+  <h2>可选元数据扩展</h2>
+  <p>几乎所有项目都会实现 —— 它让 NFT 可以被渲染显示。</p>
+  <pre><code>{`interface ERC721Metadata /* is ERC721 */ {
+  function name() external view returns (string memory);
+  function symbol() external view returns (string memory);
+  function tokenURI(uint256 tokenId) external view returns (string memory);
+}`}</code></pre>
+
+  <h2>可选枚举扩展</h2>
+  <p>用于希望对外暴露遍历能力的合约。会让铸造更贵,因此主网大型项目较少采用。</p>
+  <pre><code>{`interface ERC721Enumerable /* is ERC721 */ {
+  function totalSupply() external view returns (uint256);
+  function tokenByIndex(uint256 index) external view returns (uint256);
+  function tokenOfOwnerByIndex(address owner, uint256 index) external view returns (uint256);
+}`}</code></pre>
+
+  <h2>接收钩子</h2>
+  <p>
+    <code>safeTransferFrom</code> 在向合约地址转账时会回调此接口。接收方必须返回固定的 magic value,
+    否则交易回滚 —— 防止 NFT 被永久锁在无法处理它的合约里。
+  </p>
+  <pre><code>{`interface ERC721TokenReceiver {
+  function onERC721Received(
+    address operator,
+    address from,
+    uint256 tokenId,
+    bytes calldata data
+  ) external returns (bytes4);
+  // 必须返回 0x150b7a02 (即 bytes4(keccak256("onERC721Received(address,address,uint256,bytes)")))
+}`}</code></pre>
+
+  <h2>函数选择器</h2>
+  <p>
+    <code>keccak256(签名)</code> 的前 4 字节。它就是交易 calldata 中实际发送的内容,
+    也是<a href="/zh/viewer/">查看器</a>用来 <code>eth_call</code> 的字节。
+  </p>
+  <table>
+    <thead><tr><th>函数</th><th>选择器</th></tr></thead>
+    <tbody>
+      <tr><td><code>balanceOf(address)</code></td><td><code>0x70a08231</code></td></tr>
+      <tr><td><code>ownerOf(uint256)</code></td><td><code>0x6352211e</code></td></tr>
+      <tr><td><code>transferFrom(address,address,uint256)</code></td><td><code>0x23b872dd</code></td></tr>
+      <tr><td><code>safeTransferFrom(address,address,uint256)</code></td><td><code>0x42842e0e</code></td></tr>
+      <tr><td><code>safeTransferFrom(address,address,uint256,bytes)</code></td><td><code>0xb88d4fde</code></td></tr>
+      <tr><td><code>approve(address,uint256)</code></td><td><code>0x095ea7b3</code></td></tr>
+      <tr><td><code>setApprovalForAll(address,bool)</code></td><td><code>0xa22cb465</code></td></tr>
+      <tr><td><code>getApproved(uint256)</code></td><td><code>0x081812fc</code></td></tr>
+      <tr><td><code>isApprovedForAll(address,address)</code></td><td><code>0xe985e9c5</code></td></tr>
+      <tr><td><code>name()</code></td><td><code>0x06fdde03</code></td></tr>
+      <tr><td><code>symbol()</code></td><td><code>0x95d89b41</code></td></tr>
+      <tr><td><code>tokenURI(uint256)</code></td><td><code>0xc87b56dd</code></td></tr>
+      <tr><td><code>supportsInterface(bytes4)</code></td><td><code>0x01ffc9a7</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>ERC-165 接口 ID</h2>
+  <p>各接口所有选择器的异或值。用 <code>supportsInterface</code> 检测合约是否实现某接口。</p>
+  <table>
+    <tbody>
+      <tr><td><code>ERC721</code></td><td><code>0x80ac58cd</code></td></tr>
+      <tr><td><code>ERC721Metadata</code></td><td><code>0x5b5e139f</code></td></tr>
+      <tr><td><code>ERC721Enumerable</code></td><td><code>0x780e9d63</code></td></tr>
+      <tr><td><code>ERC721TokenReceiver</code></td><td><code>0x150b7a02</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>元数据 JSON 模式</h2>
+  <p>
+    <code>tokenURI(id)</code> 返回一个指向 JSON 文档的 URI。
+    EIP-721 规定的最小结构如下:
+  </p>
+  <pre><code>{`{
+  "title": "Asset Metadata",
+  "type": "object",
+  "properties": {
+    "name":        { "type": "string", "description": "资产标识" },
+    "description": { "type": "string", "description": "资产描述" },
+    "image":       { "type": "string", "description": "资源 URI(建议至少 320×320)" }
+  }
+}`}</code></pre>
+  <p>
+    OpenSea 在此基础上扩展了 <code>attributes</code>、<code>animation_url</code>、
+    <code>external_url</code>、<code>background_color</code>,
+    如今已成为大多数市场和钱包共同识别的事实标准。
+    参见 <a href="https://docs.opensea.io/docs/metadata-standards" target="_blank" rel="noopener">OpenSea metadata standards</a>。
+  </p>
+
+  <h2>URI 指向哪里</h2>
+  <p>URI 的协议决定了元数据实际存储位置:</p>
+  <ul>
+    <li><code>ipfs://Qm…</code> — IPFS,内容寻址,大多数蓝筹项目使用。</li>
+    <li><code>ar://…</code> — Arweave,永久存储。</li>
+    <li><code>https://…</code> — 中心化主机。便宜但项目方可随时修改或下架。</li>
+    <li><code>data:application/json;base64,…</code> — 完全上链(元数据 + 有时连 SVG 图都直接嵌在合约字节码中)。如 Loot、Nouns、Chain Runners。</li>
+  </ul>
+
+  <h2>常见坑</h2>
+  <ul>
+    <li><strong>CryptoPunks 早于本规范。</strong> Larva Labs 的原始合约有自己的 <code>punkIndexToAddress</code> 和 <code>buyPunk</code>,没有 <code>ownerOf</code> / <code>safeTransferFrom</code>。市场兼容用的是包装版 ERC-721 合约。</li>
+    <li><strong>Token ID 不一定连续。</strong> 有的项目用哈希,有的用内容指纹,有的提前预留稀有 ID。不要假设 <code>id ∈ [0, totalSupply)</code>。</li>
+    <li><strong><code>tokenURI</code> 可能变化。</strong> 很多合约有可由 admin 修改的 <code>baseURI</code>。除非 URI 是 IPFS/Arweave 的内容哈希,否则就把元数据视为可变。</li>
+    <li><strong>版税不在本规范。</strong> EIP-721 没有定义版税。<a href="https://eips.ethereum.org/EIPS/eip-2981" target="_blank" rel="noopener">EIP-2981</a> 才是可选的链上版税标准。</li>
+  </ul>
+
+  <h2>值得了解的相关 EIP</h2>
+  <ul>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-165" target="_blank" rel="noopener">EIP-165</a> — 接口检测(<code>supportsInterface</code>)。</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-1155" target="_blank" rel="noopener">EIP-1155</a> — 多代币标准(FT + NFT 混合,批量转账)。</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-2981" target="_blank" rel="noopener">EIP-2981</a> — NFT 版税标准。</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-4906" target="_blank" rel="noopener">EIP-4906</a> — 元数据更新事件。</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-4907" target="_blank" rel="noopener">EIP-4907</a> — 租赁 NFT(<code>user</code> 与 <code>owner</code> 分离)。</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-5192" target="_blank" rel="noopener">EIP-5192</a> — Soulbound(不可转让)代币。</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-6551" target="_blank" rel="noopener">EIP-6551</a> — Token-bound 账户(每个 NFT 拥有自己的智能账户)。</li>
+  </ul>
+
+  <p class="muted small">
+    想看实际效果?打开<a href="/zh/viewer/">查看器</a>对真实合约调用一次。
+  </p>
+</BaseLayout>

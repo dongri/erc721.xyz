@@ -1,0 +1,100 @@
+---
+import { enabledLocales } from '../i18n/locales';
+import { getLocaleFromPath, pathInLocale, localizedPath } from '../i18n/utils';
+import { t } from '../i18n/strings';
+
+const { pathname } = Astro.url;
+const locale = getLocaleFromPath(pathname);
+const year = new Date().getFullYear();
+const allLocales = enabledLocales();
+const showLangSwitcher = allLocales.length > 1;
+
+const links = {
+  spec:    localizedPath(locale, '/spec/'),
+  history: localizedPath(locale, '/history/'),
+  viewer:  localizedPath(locale, '/viewer/'),
+};
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <div class="mono accent">erc721.xyz</div>
+        <p class="small muted">{t(locale.code, 'footer.tagline')}</p>
+      </div>
+      <div>
+        <div class="mono small dim">{t(locale.code, 'footer.read')}</div>
+        <ul>
+          <li><a href={links.spec}>{t(locale.code, 'footer.spec')}</a></li>
+          <li><a href={links.history}>{t(locale.code, 'footer.history')}</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="mono small dim">{t(locale.code, 'footer.try')}</div>
+        <ul>
+          <li><a href={links.viewer}>{t(locale.code, 'footer.viewer')}</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="mono small dim">{t(locale.code, 'footer.contribute')}</div>
+        <ul>
+          <li><a href="https://github.com/dongri/erc721.xyz" target="_blank" rel="noopener">{t(locale.code, 'footer.github')}</a></li>
+          <li><a href="https://github.com/dongri/erc721.xyz/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">{t(locale.code, 'footer.translate')}</a></li>
+          <li><a href="https://github.com/dongri/erc721.xyz/issues" target="_blank" rel="noopener">{t(locale.code, 'footer.issues')}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom small dim">
+      <span>&copy; {year} erc721.xyz &middot; {t(locale.code, 'footer.license')}</span>
+      {showLangSwitcher && (
+        <span class="langs">
+          {allLocales.map((l, i) => {
+            const href = pathInLocale(pathname, l);
+            const active = l.code === locale.code;
+            return (
+              <>
+                {i > 0 && <span class="sep"> · </span>}
+                {active
+                  ? <span class="active">{l.label}</span>
+                  : <a href={href}>{l.label}</a>}
+              </>
+            );
+          })}
+        </span>
+      )}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 4rem;
+    padding: 2.5rem 0 1.5rem;
+    color: var(--fg-muted);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 1.5rem;
+  }
+  @media (max-width: 700px) {
+    .cols { grid-template-columns: 1fr 1fr; }
+  }
+  ul { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+  li { margin: 0.3rem 0; }
+  .accent { color: var(--accent); font-weight: 600; }
+  .bottom {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px dashed var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+  }
+  .langs .active { color: var(--accent); font-weight: 600; }
+  .langs .sep { color: var(--fg-dim); }
+</style>

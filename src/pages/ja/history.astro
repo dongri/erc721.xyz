@@ -1,0 +1,387 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HistoryImage from '../../components/HistoryImage.astro';
+---
+
+<BaseLayout
+  title="NFT の歴史"
+  description="Quantum (2014) から現代のブルーチップまで。NFT を形作ってきた技術的・文化的マイルストーン。"
+  ogPath="/ja/history/"
+  lang="ja"
+>
+  <h1>NFT の歴史</h1>
+  <p class="tagline">
+    2014 年の Namecoin 上のアート実験から、数十億ドル規模の規格へ。
+    各画像はコレクション本物のコントラクトから取得した代表トークンです — スクリーンショットではありません。
+  </p>
+
+  <h2>2014–2017 · 規格化以前</h2>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Quantum (2014)</h3>
+      <p>
+        最初の NFT として広く引用される作品。アーティスト Kevin McCoy と
+        テクノロジスト Anil Dash が New Rhizome の "Seven on Seven" で発表した
+        ジェネラティブ八角形ピクセル作品で、Namecoin ブロックチェーン上に登録されました。
+        まだ規格は存在せず、純粋なコンセプト実証です。
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Etheria (2015)</h3>
+      <p>
+        Cyrus Adkisson による 457 タイルの仮想世界。2015 年 10 月にデプロイされました。
+        Ethereum 上では最初の NFT 的プロジェクトと考えられています。
+        タイルは長らく放置されていましたが、2021 年に再発見され一気に買われました。
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Curio Cards (2017 年 5 月) と Rare Pepes</h3>
+      <p>
+        <a href="https://www.curio.cards" target="_blank" rel="noopener">Curio Cards</a> は
+        Ethereum 上で最初のアートシリーズと言える存在で、ERC-721 より前にカスタムコントラクトで実装されました。
+        同時期に Bitcoin / Counterparty 上では Rare Pepes シーンが盛り上がっていました。
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>CryptoPunks (2017 年 6 月)</h3>
+      <p>
+        Larva Labs (Matt Hall、John Watkinson) が 24×24 ピクセルのキャラクター 10,000 体を
+        無料配布。コントラクトは ERC-721 <em>以前</em>に書かれていて、独自の
+        <code>buyPunk</code> / <code>punkIndexToAddress</code> インターフェースを持ちます。
+        マーケットプレイス互換のためにラップした ERC-721 版もあります。
+        Punks は NFT の文化的な象徴になりました。
+      </p>
+      <p class="muted small">
+        オリジナルコントラクト: <code>0xb47e3cd837dDF8e4c57F05d70Ab865de6e193BBB</code> (CryptoPunksMarket)。
+        <a href="https://www.larvalabs.com/cryptopunks" target="_blank" rel="noopener">larvalabs.com/cryptopunks</a> 参照。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/cryptopunks.png"
+      label="CryptoPunk #7804"
+      year="2017"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>CryptoKitties (2017 年 10 月)</h3>
+      <p>
+        Dapper Labs がリリースした繁殖ゲームで、各キャットがユニークな ERC-721。
+        ローンチでは Ethereum ネットワークが詰まったことで有名になりました。
+        EIP-721 の最終化を後押ししたのも CryptoKitties で、
+        Dapper の CTO だった Dieter Shirley は EIP の著者の一人です。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/cryptokitties.png"
+      label="CryptoKitties #1"
+      year="2017"
+    />
+  </div>
+
+  <hr />
+
+  <h2>2018–2020 · 規格化と生成芸術</h2>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>EIP-721 が Final 化 (2018 年 1 月)</h3>
+      <p>
+        規格が固まり、ウォレット・インデクサ・マーケットプレイスが単一のインターフェースに収束。
+        OpenSea (2017 年 12 月設立) が事実上のストアフロントになります。
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Art Blocks (2020 年 11 月)</h3>
+      <p>
+        Erick "Snowfro" Calderon が立ち上げた Art Blocks は<strong>オンチェーン生成芸術</strong>のパイオニア。
+        スクリプトはコントラクトに格納され、ランダム種はトークン ID。
+        ミント = 種でスクリプトを実行、という仕組みです。
+        Curated ドロップには <em>Chromie Squiggle</em> (ジェネシス作品)、
+        Tyler Hobbs の <em>Fidenza</em>、Dmitri Cherniak の <em>Ringers</em> など、
+        NFT 史でも特に評価の高い作品が並びます。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/squiggle.png"
+      label="Chromie Squiggle #0"
+      year="2020"
+    />
+  </div>
+
+  <hr />
+
+  <h2>2021 · 一般化の年</h2>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Beeple "Everydays" が 6,900 万ドル落札 (2021 年 3 月)</h3>
+      <p>
+        Christie's が Mike Winkelmann (Beeple) の <em>Everydays: The First 5000 Days</em> を
+        6,930 万ドルで落札。NFT が一気に一般メディアの話題になります。
+        トークンは Makers Place コントラクトでミント。
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Bored Ape Yacht Club (2021 年 4 月)</h3>
+      <p>
+        Yuga Labs によるプロシージャル生成エイプ 10,000 体。ミント価格 0.08 ETH。
+        BAYC は<strong>「ホルダーに特典を還元する」</strong>モデルを確立し、
+        エアドロップ・派生コレクション・自分のエイプの IP 利用権など、
+        サイクルを象徴する PFP コレクションになりました。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/bayc.png"
+      label="BAYC #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Mutant Ape Yacht Club (2021 年 8 月)</h3>
+      <p>
+        Yuga 続編。既存の BAYC + "セラム" で Mutant がミントされる仕組み。供給は 20,000。
+        「価値はホルダーへ流れる」ループをさらに強化しました。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/mayc.png"
+      label="MAYC #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>World of Women (2021 年 7 月)</h3>
+      <p>
+        Yam Karkai による 10,000 ピース。Reese Witherspoon らも応援したことで、
+        サイクルの中で最も注目を浴びた女性主導の NFT プロジェクトになりました。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/wow.png"
+      label="World of Women #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Doodles (2021 年 10 月)</h3>
+      <p>
+        Burnt Toast、Tulip、Poopie によるパステル調キャラクター。
+        Doodles は消費者ブランド色の強いアプローチを取り、イベント、アニメ展開、
+        Pharrell の Chief Brand Officer 就任など、メインストリーム志向で展開しました。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/doodles.png"
+      label="Doodles #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>CLONE X &lt;MNLTH&gt; (2021 年 11 月)</h3>
+      <p>
+        RTFKT × Takashi Murakami による 3D アバター 20,000 体。
+        ローンチ直後に RTFKT は Nike に買収され、
+        NFT が「着られる」デジタルファッションのアイデンティティ層になり得ることを示しました。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/clonex.png"
+      label="CloneX #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Pudgy Penguins (2021 年 7 月)</h3>
+      <p>
+        当初は小さなドロップでしたが、2022 年に Luca Netz が運営を引き継いで以降、
+        Pudgies はメインストリーム消費者文化に積極展開。
+        Walmart のおもちゃ、SNS のスタンプ、リアルプラッシュなど、
+        現在では NFT ブランドとして最も認知度の高いものの一つです。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/pudgy.png"
+      label="Pudgy Penguins #1"
+      year="2021"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Loot (2021 年 8 月)</h3>
+      <p>
+        Dom Hofmann による異色の 8,000 NFT。「アート」は D&amp;D 風アイテム名のリストで、
+        100% オンチェーン SVG。無料で誰でもクレーム可。
+        コミュニティ製のゲーム・ロアの生態系を生み、PFP とは違う方向性を示しました。
+      </p>
+    </div>
+  </div>
+
+  <hr />
+
+  <h2>2022 · 拡張と冷却</h2>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Azuki (2022 年 1 月)</h3>
+      <p>
+        Chiru Labs によるアニメ調キャラクター 10,000 体。Dutch Auction でミント。
+        重要なのは <strong>ERC-721A</strong> 規格の導入で、
+        単一の SSTORE でバッチミントするガス最適化実装です。
+        現代のコレクションの多くが 721A かその派生を採用しています。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/azuki.png"
+      label="Azuki #1"
+      year="2022"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Moonbirds (2022 年 4 月)</h3>
+      <p>
+        Kevin Rose の PROOF Collective によるピクセルフクロウ 10,000 体。
+        「Nesting」メカニズムが特徴で、長く保有するほどレアリティ層が上がる仕組み。
+        一時はボリュームで第 2 位になりました。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/moonbirds.png"
+      label="Moonbirds #1"
+      year="2022"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Otherdeed for Otherside (2022 年 5 月)</h3>
+      <p>
+        Yuga によるメタバース Otherside の土地セール。55,000 区画がミントされました。
+        ローンチで膨大なガス代が消費され (一部ユーザはミントだけで $10K 以上支払い)、
+        業界全体でミント設計を見直すきっかけになりました。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/otherdeed.jpg"
+      label="Otherdeed #1"
+      year="2022"
+    />
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Milady Maker (2021 年 8 月、勢いは 2023 年)</h3>
+      <p>
+        10,000 ピースのアニメ調コレクション。Crypto Twitter で文化的に避けて通れない存在になり、
+        Elon Musk のツイートも追い風に。オンチェーンの系譜から多くの派生コレクションが生まれました。
+      </p>
+    </div>
+    <HistoryImage
+      src="/images/history/milady.png"
+      label="Milady #1"
+      year="2021"
+    />
+  </div>
+
+  <hr />
+
+  <h2>2023–2025 · サイクルの先へ</h2>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Bitcoin Ordinals (2023 年 1 月)</h3>
+      <p>
+        Casey Rodarmor の <em>ord</em> プロトコルにより、Bitcoin の個々の satoshi に
+        任意のコンテンツ (画像を含む) を inscribe (刻印) できるようになりました。
+        ERC-721 ではないものの、平行する非代替性トークンモデルとして大きな注目を集めました。
+      </p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>インフラとしての NFT (2023→)</h3>
+      <p>過熱は冷め、ユースケースが絞られ成熟していきました:</p>
+      <ul>
+        <li><strong>アイデンティティ</strong> — ENS ドメイン、Farcaster ハンドル、Soulbound 認証。</li>
+        <li><strong>チケット・アクセス</strong> — POAP、イベントパス、ゲーテッド・コミュニティ。</li>
+        <li><strong>ゲーム</strong> — アイテム、土地、キャラクターを ERC-721 / ERC-1155 として。</li>
+        <li><strong>RWA (実物資産)</strong> — トークン化された不動産、権利証、証明書。</li>
+        <li><strong>Token-bound アカウント</strong> — <a href="https://eips.ethereum.org/EIPS/eip-6551" target="_blank" rel="noopener">EIP-6551</a> により NFT ごとにスマートアカウントを持たせる。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-text">
+      <h3>Pudgy Penguins → Walmart (2024)</h3>
+      <p>
+        Pudgy のプラッシュおもちゃが米国 Walmart 2,000 店舗以上で発売。
+        商品にはコードが付属し、それをスキャンすると "Forever Pudgy" 形質 NFT がミントされる
+        「リアルとオンチェーンの接続」モデル。NFT が本格的な小売に届いた稀有な事例です。
+      </p>
+    </div>
+  </div>
+
+  <hr />
+
+  <p class="muted small">
+    抜けや誤りを見つけた場合は <a href="https://github.com/dongri/erc721.xyz/issues" target="_blank" rel="noopener">Issue</a>
+    か <a href="https://github.com/dongri/erc721.xyz/pulls" target="_blank" rel="noopener">PR</a> をお願いします。
+  </p>
+</BaseLayout>
+
+<style>
+  .entry {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 1.6rem;
+    align-items: start;
+    margin: 1.8rem 0;
+  }
+  .entry:not(:has(.history-image)) {
+    grid-template-columns: 1fr;
+  }
+  .entry-text > :first-child { margin-top: 0; }
+  .entry-text > :last-child { margin-bottom: 0; }
+
+  .entry :global(.history-image) {
+    width: 100%;
+    max-width: 220px;
+  }
+
+  @media (max-width: 700px) {
+    .entry { grid-template-columns: 1fr; gap: 0.8rem; }
+    .entry :global(.history-image) { max-width: 280px; }
+  }
+</style>

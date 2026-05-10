@@ -1,0 +1,183 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="ERC-721 Spec"
+  description="The ERC-721 NFT standard interface, function selectors, events, metadata schema, and links to the canonical EIP."
+  ogPath="/spec/"
+>
+  <h1>ERC-721 Specification</h1>
+  <p class="tagline">
+    EIP-721 — finalised January 24, 2018. Authors: William Entriken, Dieter Shirley, Jacob Evans, Nastassia Sachs.
+  </p>
+
+  <h2>Canonical sources</h2>
+  <ul>
+    <li>
+      <strong>EIP-721</strong> on the official Ethereum repository:
+      <a href="https://eips.ethereum.org/EIPS/eip-721" target="_blank" rel="noopener">eips.ethereum.org/EIPS/eip-721</a>
+    </li>
+    <li>
+      Source markdown:
+      <a href="https://github.com/ethereum/EIPs/blob/master/EIPS/eip-721.md" target="_blank" rel="noopener">github.com/ethereum/EIPs · eip-721.md</a>
+    </li>
+    <li>
+      OpenZeppelin reference implementation:
+      <a href="https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/token/ERC721/ERC721.sol" target="_blank" rel="noopener">OpenZeppelin · ERC721.sol</a>
+    </li>
+    <li>
+      Solidity by Example:
+      <a href="https://solidity-by-example.org/app/erc721/" target="_blank" rel="noopener">solidity-by-example.org/app/erc721</a>
+    </li>
+  </ul>
+
+  <h2>Required interface</h2>
+  <pre><code>{`pragma solidity ^0.8.0;
+
+interface ERC721 /* is ERC165 */ {
+  /// @dev MUST emit when ownership of any NFT changes by any mechanism.
+  event Transfer(address indexed from, address indexed to, uint256 indexed tokenId);
+
+  /// @dev MUST emit on a successful approve(...).
+  event Approval(address indexed owner, address indexed approved, uint256 indexed tokenId);
+
+  /// @dev MUST emit on a successful setApprovalForAll(...).
+  event ApprovalForAll(address indexed owner, address indexed operator, bool approved);
+
+  function balanceOf(address owner) external view returns (uint256);
+  function ownerOf(uint256 tokenId) external view returns (address);
+
+  function safeTransferFrom(address from, address to, uint256 tokenId, bytes calldata data) external payable;
+  function safeTransferFrom(address from, address to, uint256 tokenId) external payable;
+  function transferFrom(address from, address to, uint256 tokenId) external payable;
+
+  function approve(address approved, uint256 tokenId) external payable;
+  function setApprovalForAll(address operator, bool approved) external;
+
+  function getApproved(uint256 tokenId) external view returns (address);
+  function isApprovedForAll(address owner, address operator) external view returns (bool);
+}`}</code></pre>
+
+  <h2>Optional metadata extension</h2>
+  <p>Implemented by virtually every collection — this is what makes the NFT viewable.</p>
+  <pre><code>{`interface ERC721Metadata /* is ERC721 */ {
+  function name() external view returns (string memory);
+  function symbol() external view returns (string memory);
+  function tokenURI(uint256 tokenId) external view returns (string memory);
+}`}</code></pre>
+
+  <h2>Optional enumeration extension</h2>
+  <p>Used by contracts that want to expose iteration. Less common in mainnet collections because it makes minting more expensive.</p>
+  <pre><code>{`interface ERC721Enumerable /* is ERC721 */ {
+  function totalSupply() external view returns (uint256);
+  function tokenByIndex(uint256 index) external view returns (uint256);
+  function tokenOfOwnerByIndex(address owner, uint256 index) external view returns (uint256);
+}`}</code></pre>
+
+  <h2>The receiver hook</h2>
+  <p>
+    <code>safeTransferFrom</code> calls this on contract recipients. The recipient must
+    return the magic value or the transfer reverts — preventing tokens from being locked
+    in contracts that can't move them.
+  </p>
+  <pre><code>{`interface ERC721TokenReceiver {
+  function onERC721Received(
+    address operator,
+    address from,
+    uint256 tokenId,
+    bytes calldata data
+  ) external returns (bytes4);
+  // MUST return 0x150b7a02 (== bytes4(keccak256("onERC721Received(address,address,uint256,bytes)")))
+}`}</code></pre>
+
+  <h2>Function selectors</h2>
+  <p>
+    The first 4 bytes of <code>keccak256(signature)</code>. These are what gets sent in
+    transaction calldata, and what the <a href="/viewer/">viewer</a> uses for
+    <code>eth_call</code>.
+  </p>
+  <table>
+    <thead><tr><th>Function</th><th>Selector</th></tr></thead>
+    <tbody>
+      <tr><td><code>balanceOf(address)</code></td><td><code>0x70a08231</code></td></tr>
+      <tr><td><code>ownerOf(uint256)</code></td><td><code>0x6352211e</code></td></tr>
+      <tr><td><code>transferFrom(address,address,uint256)</code></td><td><code>0x23b872dd</code></td></tr>
+      <tr><td><code>safeTransferFrom(address,address,uint256)</code></td><td><code>0x42842e0e</code></td></tr>
+      <tr><td><code>safeTransferFrom(address,address,uint256,bytes)</code></td><td><code>0xb88d4fde</code></td></tr>
+      <tr><td><code>approve(address,uint256)</code></td><td><code>0x095ea7b3</code></td></tr>
+      <tr><td><code>setApprovalForAll(address,bool)</code></td><td><code>0xa22cb465</code></td></tr>
+      <tr><td><code>getApproved(uint256)</code></td><td><code>0x081812fc</code></td></tr>
+      <tr><td><code>isApprovedForAll(address,address)</code></td><td><code>0xe985e9c5</code></td></tr>
+      <tr><td><code>name()</code></td><td><code>0x06fdde03</code></td></tr>
+      <tr><td><code>symbol()</code></td><td><code>0x95d89b41</code></td></tr>
+      <tr><td><code>tokenURI(uint256)</code></td><td><code>0xc87b56dd</code></td></tr>
+      <tr><td><code>supportsInterface(bytes4)</code></td><td><code>0x01ffc9a7</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>ERC-165 interface IDs</h2>
+  <p>The XOR of all selectors in the interface. Use <code>supportsInterface</code> to detect support.</p>
+  <table>
+    <tbody>
+      <tr><td><code>ERC721</code></td><td><code>0x80ac58cd</code></td></tr>
+      <tr><td><code>ERC721Metadata</code></td><td><code>0x5b5e139f</code></td></tr>
+      <tr><td><code>ERC721Enumerable</code></td><td><code>0x780e9d63</code></td></tr>
+      <tr><td><code>ERC721TokenReceiver</code></td><td><code>0x150b7a02</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Metadata JSON schema</h2>
+  <p>
+    <code>tokenURI(id)</code> returns a URI pointing to a JSON document.
+    EIP-721 specifies the minimum shape:
+  </p>
+  <pre><code>{`{
+  "title": "Asset Metadata",
+  "type": "object",
+  "properties": {
+    "name":        { "type": "string", "description": "Identifies the asset" },
+    "description": { "type": "string", "description": "Describes the asset" },
+    "image":       { "type": "string", "description": "URI to a resource (≈ 320×320 minimum)" }
+  }
+}`}</code></pre>
+  <p>
+    OpenSea extended this with <code>attributes</code>, <code>animation_url</code>,
+    <code>external_url</code>, and <code>background_color</code> — now the de-facto extension
+    that most marketplaces and wallets recognise.
+    See <a href="https://docs.opensea.io/docs/metadata-standards" target="_blank" rel="noopener">OpenSea metadata standards</a>.
+  </p>
+
+  <h2>Where the URI points</h2>
+  <p>The URI scheme determines where the metadata actually lives:</p>
+  <ul>
+    <li><code>ipfs://Qm…</code> — IPFS, content-addressed. Most blue chips use this.</li>
+    <li><code>ar://…</code> — Arweave, permanent storage.</li>
+    <li><code>https://…</code> — centralised host. Cheap, but the team can change or rug it.</li>
+    <li><code>data:application/json;base64,…</code> — fully on-chain (the metadata + sometimes the SVG art are stored in contract code). See Loot, Nouns, Chain Runners.</li>
+  </ul>
+
+  <h2>Common gotchas</h2>
+  <ul>
+    <li><strong>CryptoPunks predates this spec.</strong> The original Larva Labs contract uses <code>punkIndexToAddress</code> and <code>buyPunk</code>, not <code>ownerOf</code> / <code>safeTransferFrom</code>. There's a wrapped ERC-721 version for marketplace compatibility.</li>
+    <li><strong>Token IDs aren't always sequential.</strong> Some collections use a hash, some use a content fingerprint, some pre-assign rare IDs. Don't assume <code>id ∈ [0, totalSupply)</code>.</li>
+    <li><strong><code>tokenURI</code> can change.</strong> Many contracts have an admin-mutable <code>baseURI</code>. Metadata should be considered mutable unless the URI is on IPFS/Arweave with a content hash.</li>
+    <li><strong>Royalties live elsewhere.</strong> EIP-721 doesn't define them. <a href="https://eips.ethereum.org/EIPS/eip-2981" target="_blank" rel="noopener">EIP-2981</a> is the standard for on-chain royalty info, and is opt-in.</li>
+  </ul>
+
+  <h2>Related EIPs worth knowing</h2>
+  <ul>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-165" target="_blank" rel="noopener">EIP-165</a> — Standard interface detection (<code>supportsInterface</code>).</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-1155" target="_blank" rel="noopener">EIP-1155</a> — Multi-token standard (mixed FT + NFT, batched transfers).</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-2981" target="_blank" rel="noopener">EIP-2981</a> — NFT royalty standard.</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-4906" target="_blank" rel="noopener">EIP-4906</a> — Metadata update event for NFTs.</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-4907" target="_blank" rel="noopener">EIP-4907</a> — Rental NFT extension (separate <code>user</code> from <code>owner</code>).</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-5192" target="_blank" rel="noopener">EIP-5192</a> — Soulbound (non-transferable) tokens.</li>
+    <li><a href="https://eips.ethereum.org/EIPS/eip-6551" target="_blank" rel="noopener">EIP-6551</a> — Token-bound accounts (every NFT gets its own smart account).</li>
+  </ul>
+
+  <p class="muted small">
+    Want to see this spec in action? <a href="/viewer/">Open the viewer</a> and inspect a real
+    contract.
+  </p>
+</BaseLayout>

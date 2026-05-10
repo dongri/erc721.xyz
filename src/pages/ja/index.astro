@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="erc721.xyz"
+  description="エンジニアのための ERC-721 解説。NFT 規格をコードで読み解き、ライブのオンチェーン・ビューアで検証する。"
+  ogPath="/ja/"
+  lang="ja"
+>
+  <section class="hero">
+    <div class="prompt mono small dim">man erc-721</div>
+    <h1>ERC-721 — エンジニアのための NFT 規格。</h1>
+    <p class="lead">
+      非代替性トークン (NFT) とは、要するに 256bit の一意な ID をオーナーアドレスにマップするスマートコントラクトです。
+      <a href="https://eips.ethereum.org/EIPS/eip-721" target="_blank" rel="noopener">EIP-721</a>
+      がそのインターフェースを定めているため、ウォレット・マーケットプレイス・エクスプローラは
+      個別の実装を意識せず、どの準拠コントラクトとも会話できます。
+    </p>
+    <div class="cta">
+      <a class="btn" href="/ja/spec/">仕様を読む →</a>
+      <a class="btn ghost" href="/ja/viewer/">ビューアを試す</a>
+    </div>
+  </section>
+
+  <hr />
+
+  <section>
+    <h2>9 行で読むインターフェース</h2>
+    <pre><code>{`interface ERC721 /* is ERC165 */ {
+  event Transfer(address indexed from, address indexed to, uint256 indexed tokenId);
+  event Approval(address indexed owner, address indexed approved, uint256 indexed tokenId);
+  event ApprovalForAll(address indexed owner, address indexed operator, bool approved);
+
+  function balanceOf(address owner) external view returns (uint256);
+  function ownerOf(uint256 tokenId) external view returns (address);
+  function safeTransferFrom(address from, address to, uint256 tokenId, bytes calldata data) external payable;
+  function safeTransferFrom(address from, address to, uint256 tokenId) external payable;
+  function transferFrom(address from, address to, uint256 tokenId) external payable;
+  function approve(address approved, uint256 tokenId) external payable;
+  function setApprovalForAll(address operator, bool approved) external;
+  function getApproved(uint256 tokenId) external view returns (address);
+  function isApprovedForAll(address owner, address operator) external view returns (bool);
+}`}</code></pre>
+    <p class="muted small">
+      オプションの <code>ERC721Metadata</code> には <code>name()</code>、<code>symbol()</code>、
+      <code>tokenURI(uint256)</code> が追加されます。
+      アートを描画するためにウォレットが呼ぶのが最後の関数で、
+      このサイトの<a href="/ja/viewer/">ビューア</a>もこれを使っています。
+    </p>
+  </section>
+
+  <section>
+    <h2>このサイトでわかること</h2>
+    <div class="cards">
+      <a class="cardlink" href="/ja/spec/">
+        <div class="card-title mono">spec/</div>
+        <div class="card-body">ERC-721 のフル・インターフェース、関数セレクタ、イベント、メタデータ JSON スキーマ。正典 EIP へのリンク付き。</div>
+      </a>
+      <a class="cardlink" href="/ja/history/">
+        <div class="card-title mono">history/</div>
+        <div class="card-body">Quantum (2014)、CryptoKitties (2017) から現代のブルーチップまで。各コントラクトから取得した代表的な画像つき。</div>
+      </a>
+      <a class="cardlink" href="/ja/viewer/">
+        <div class="card-title mono">viewer/</div>
+        <div class="card-body">コントラクトアドレスとトークン ID を入力するだけ。ブラウザ内で <code>eth_call</code> が <code>tokenURI()</code> を解決します。ウォレット不要、サーバー不要。</div>
+      </a>
+    </div>
+  </section>
+
+  <hr />
+
+  <section>
+    <h2>クイックスタート: curl ひとつで NFT を読む</h2>
+    <pre><code>{`# tokenURI(uint256) のセレクタ = 0xc87b56dd
+# tokenId = 1 を 32 バイトにパディング
+curl -s https://ethereum-rpc.publicnode.com \\
+  -H 'content-type: application/json' \\
+  -d '{
+    "jsonrpc":"2.0","id":1,"method":"eth_call",
+    "params":[{
+      "to":"0xBC4CA0EdA7647A8aB7C2061c2E118A18a936f13D",
+      "data":"0xc87b56dd0000000000000000000000000000000000000000000000000000000000000001"
+    },"latest"]
+  }'
+
+# → ABI エンコードされた文字列: "ipfs://QmeSjSinHpPnmXmspMjwiXyN6zS4E9zccariGR3jxcaWtq/1"
+# ゲートウェイ経由で解決 → JSON を取得 → \`image\` フィールドを描画。`}</code></pre>
+    <p class="muted small">これが NFT 描画パイプラインのすべてです。残りはぜんぶ UX。</p>
+  </section>
+
+  <section class="closing">
+    <p>
+      <span class="prompt"></span>
+      エンジニア向けのオープンソース・リソースとして公開しています。
+      <a href="https://github.com/dongri/erc721.xyz" target="_blank" rel="noopener">GitHub で貢献</a>
+      してください — 翻訳、訂正、追加コンテンツを歓迎します。
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: 3rem 0 2rem;
+    border-bottom: 1px dashed var(--border);
+  }
+  .hero h1 {
+    font-size: 2.4rem;
+    line-height: 1.15;
+    margin: 0.4rem 0 1rem;
+  }
+  @media (max-width: 600px) { .hero h1 { font-size: 1.8rem; } }
+  .lead { font-size: 1.1rem; color: var(--fg); max-width: 700px; }
+  .cta {
+    margin-top: 1.6rem;
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.6rem 1rem;
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    background: var(--accent);
+    color: #052e16;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    border-bottom: 1px solid var(--accent);
+  }
+  .btn:hover { filter: brightness(1.08); border-bottom-color: var(--accent); }
+  .btn.ghost {
+    background: transparent;
+    color: var(--fg);
+    border-color: var(--border-strong);
+  }
+  .btn.ghost:hover { color: var(--accent); border-color: var(--accent); }
+
+  .cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+  @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+  .cardlink {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.3rem;
+    color: inherit;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+  .cardlink:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .card-title {
+    color: var(--accent);
+    font-size: 1rem;
+    margin-bottom: 0.3rem;
+  }
+  .card-body { color: var(--fg-muted); font-size: 0.92rem; }
+
+  .closing { margin-top: 3rem; color: var(--fg-muted); }
+</style>

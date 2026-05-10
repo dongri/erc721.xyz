@@ -1,0 +1,105 @@
+---
+import { getLocaleFromPath, localizedPath } from '../i18n/utils';
+import { t } from '../i18n/strings';
+
+const { pathname } = Astro.url;
+const locale = getLocaleFromPath(pathname);
+
+const links = [
+  { path: '/',          key: 'nav.home'    },
+  { path: '/spec/',     key: 'nav.spec'    },
+  { path: '/history/',  key: 'nav.history' },
+  { path: '/viewer/',   key: 'nav.viewer'  },
+];
+
+// A link is active when the current path matches it, accounting for the
+// locale prefix.
+function isActive(linkPath: string): boolean {
+  const localized = localizedPath(locale, linkPath);
+  if (localized === '/' || (locale.dir && localized === `/${locale.dir}/`)) {
+    return pathname === localized || pathname === localized.replace(/\/$/, '');
+  }
+  return pathname.startsWith(localized);
+}
+
+const homeHref = localizedPath(locale, '/');
+---
+
+<header class="site-header">
+  <div class="container row">
+    <a class="brand" href={homeHref}>
+      <span class="brand-mark">&gt;_</span>
+      <span class="brand-name">erc721.xyz</span>
+    </a>
+    <nav>
+      <ul>
+        {links.map((l) => {
+          const href = localizedPath(locale, l.path);
+          return (
+            <li>
+              <a href={href} class:list={[{ active: isActive(l.path) }]}>
+                {t(locale.code, l.key)}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    background: rgba(10, 11, 13, 0.85);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--fg);
+    border: 0;
+    font-family: var(--mono);
+    font-weight: 600;
+  }
+  .brand:hover { color: var(--accent); }
+  .brand-mark {
+    color: var(--accent);
+    font-family: var(--mono);
+  }
+  nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 1.1rem;
+  }
+  nav a {
+    color: var(--fg-muted);
+    font-family: var(--mono);
+    font-size: 0.92rem;
+    border: 0;
+    padding: 0.2rem 0;
+    border-bottom: 1px solid transparent;
+  }
+  nav a:hover { color: var(--fg); }
+  nav a.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  @media (max-width: 600px) {
+    nav ul { gap: 0.75rem; }
+    nav a { font-size: 0.82rem; }
+    .brand-name { display: none; }
+  }
+</style>
