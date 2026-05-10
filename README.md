@@ -14,7 +14,7 @@ Available in **English** ([`/`](https://erc721.xyz/)), **日本語** ([`/ja/`](h
 
 - **[`/`](https://erc721.xyz/)** — landing page with the interface in 9 lines.
 - **[`/spec`](https://erc721.xyz/spec/)** — full ERC-721 spec, function selectors, interface IDs, metadata schema, related EIPs.
-- **[`/history`](https://erc721.xyz/history/)** — Quantum (2014) → today's blue chips, with images pre-downloaded from each contract via [`scripts/fetch-history-images.mjs`](./scripts/fetch-history-images.mjs).
+- **[`/history`](https://erc721.xyz/history/)** — Quantum (2014) → today's blue chips, with representative images committed under [`public/images/history/`](./public/images/history/).
 - **[`/viewer`](https://erc721.xyz/viewer/)** — paste a contract address + token ID, get the NFT. Works on Ethereum, Polygon, Base, and Arbitrum. No wallet, no backend.
 
 ## Stack
@@ -35,12 +35,9 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # static output to ./dist
 npm run preview  # preview the production build
-
-# refresh /history page images from the chain (committed under public/images/history)
-npm run fetch:history-images
 ```
 
-Requires Node 20+. The image-fetch script also uses macOS `sips` to convert base64 BMP payloads to PNG (currently only Moonbirds); on non-macOS hosts the BMP is kept as-is.
+Requires Node 20+.
 
 ## Deploy
 

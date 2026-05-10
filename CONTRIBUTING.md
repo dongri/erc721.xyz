@@ -68,20 +68,15 @@ See `src/i18n/locales.ts` — any entry with `enabled: false` is open. If your l
 
 ## Adding a new project to `/history`
 
-History page images are **pre-downloaded and committed** under `public/images/history/`. This keeps the page fast, deterministic, and immune to public RPC / IPFS gateway flakiness.
+History page images live as committed static assets under `public/images/history/`. This keeps the page fast, deterministic, and immune to public RPC / IPFS gateway flakiness.
 
 To add a new collection:
 
 1. Verify the contract address and pick a representative `tokenId` (typically `#1`, or whichever single token best represents the collection).
-2. Add an entry to the `COLLECTIONS` array in [`scripts/fetch-history-images.mjs`](./scripts/fetch-history-images.mjs):
-   ```js
-   { slug: 'moonbirds', label: 'Moonbirds #1', contract: '0x23…', tokenId: '1' },
-   ```
-   If the contract's `tokenURI()` reverts (e.g. CryptoKitties, CryptoPunks), add a `directImage: 'https://…'` URL as a fallback.
-3. Run `npm run fetch:history-images`. The script reads `tokenURI()` via JSON-RPC, resolves IPFS/Arweave/data-URI metadata, downloads the image, and saves it as `<slug>.<ext>` in `public/images/history/`. Base64 BMP payloads (Moonbirds) are auto-converted to PNG via macOS `sips`.
-4. Add the prose section to `src/pages/history.astro` and embed the image with `<HistoryImage src="/images/history/<slug>.<ext>" label="…" year="…" />`.
-5. Commit both the prose change *and* the new image file.
-6. Keep entries terse — one paragraph of context, key facts, links to canonical sources.
+2. Save its image as `public/images/history/<slug>.<ext>` (PNG / JPG / WebP / SVG). Use any tool you like — block explorer, OpenSea export, or fetching from `tokenURI()` manually. Aim for square crops where possible; the page renders with `object-fit: contain` so non-square images are letterboxed cleanly.
+3. Add the prose section to `src/pages/history.astro` (and the locale variants in `src/pages/ja/history.astro` / `src/pages/zh/history.astro`), embedding the image with `<HistoryImage src="/images/history/<slug>.<ext>" label="…" year="…" />`.
+4. Commit both the prose change *and* the new image file.
+5. Keep entries terse — one paragraph of context, key facts, links to canonical sources.
 
 ## Reporting issues
 

@@ -9,8 +9,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "astro check",
-    "fetch:history-images": "node scripts/fetch-history-images.mjs"
+    "check": "astro check"
   },
   "dependencies": {
     "astro": "^5.1.0"
